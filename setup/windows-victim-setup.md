@@ -21,19 +21,19 @@ The same Windows 11 VM used in the Wazuh lab was reused here, with the Wazuh age
 By default, installing the forwarder does **not** automatically start collecting Windows Event Logs — the inputs have to be explicitly defined. Created `inputs.conf` at:
 
 ```
-C:\\Program Files\\SplunkUniversalForwarder\\etc\\system\\local\\inputs.conf
+C:\Program Files\SplunkUniversalForwarder\etc\system\local\inputs.conf
 ```
 
 with:
 
 ```
-\[WinEventLog://Security]
+[WinEventLog://Security]
 disabled = 0
 
-\[WinEventLog://System]
+[WinEventLog://System]
 disabled = 0
 
-\[WinEventLog://Application]
+[WinEventLog://Application]
 disabled = 0
 ```
 
@@ -50,8 +50,8 @@ auditpol /set /subcategory:"Process Creation" /success:enable
 Also enabled full command-line logging in 4688 events (so the actual command text, not just the process name, is captured):
 
 ```powershell
-New-Item -Path "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit" -Force
-New-ItemProperty -Path "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit" -Name "ProcessCreationIncludeCmdLine\_Enabled" -Value 1 -PropertyType DWord -Force
+New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit" -Force
+New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit" -Name "ProcessCreationIncludeCmdLine\_Enabled" -Value 1 -PropertyType DWord -Force
 ```
 
 

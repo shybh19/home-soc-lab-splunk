@@ -26,7 +26,7 @@ Unlike Hydra's brute-force password guessing, `wmiexec.py` simulates an attacker
 
 ## How it works, mechanically
 
-`wmiexec.py` creates a hidden `cmd.exe` process on the target via WMI, which runs the supplied command and redirects its output to a temporary file on the target's own `ADMIN$` administrative share; the tool then reads that file back over SMB and deletes it. This means Windows logs show `cmd.exe` being spawned with `WmiPrvSE.exe` (the WMI provider host) as its parent process, and the command line includes a distinctive output-redirection pattern (`1> \\\\127.0.0.1\\ADMIN$\\...`).
+`wmiexec.py` creates a hidden `cmd.exe` process on the target via WMI, which runs the supplied command and redirects its output to a temporary file on the target's own `ADMIN$` administrative share; the tool then reads that file back over SMB and deletes it. This means Windows logs show `cmd.exe` being spawned with `WmiPrvSE.exe` (the WMI provider host) as its parent process, and the command line includes a distinctive output-redirection pattern (`1> \127.0.0.1\ADMIN$\...`).
 
 ## 
 

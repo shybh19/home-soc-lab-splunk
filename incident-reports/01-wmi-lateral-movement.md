@@ -45,13 +45,13 @@ Three separate Windows Security event types were correlated by timestamp and **s
 
 ### a) Logon event (4624)
 
-* `Logon\\\_Type`: 3 (network logon — consistent with WMI/SMB)
-* `Account\\\_Name`: labuser, `Account\\\_Domain`: DESKTOP-K1U0N63
-* `Authentication\\\_Package`: NTLM
-* `Source\\\_Network\\\_Address`: 10.0.2.15 (Kali)
-* `Source\\\_Port`: 54314
-* `Elevated\\\_Token`: Yes
-* `Logon\\\_ID`: 0x3383F2
+* `Logon_Type`: 3 (network logon — consistent with WMI/SMB)
+* `Account_Name`: labuser, `Account_Domain`: DESKTOP-K1U0N63
+* `Authentication_Package`: NTLM
+* `Source_Network_Address`: 10.0.2.15 (Kali)
+* `Source_Port`: 54314
+* `Elevated_Token`: Yes
+* `Logon_ID`: 0x3383F2
 
 
 
@@ -64,7 +64,7 @@ Three separate Windows Security event types were correlated by timestamp and **s
 
 ### b) Special privileges assigned (4672)
 
-* Same `Logon\\\_ID`: 0x3383F2 — confirming this is the **same session** as the 4624 event above
+* Same `Logon_ID`: 0x3383F2 — confirming this is the **same session** as the 4624 event above
 * Privileges granted include: `SeSecurityPrivilege`, `SeBackupPrivilege`, `SeRestorePrivilege`, `SeTakeOwnershipPrivilege`, `SeDebugPrivilege`, `SeLoadDriverPrivilege`, `SeImpersonatePrivilege`, and others — a very high-privilege set, consistent with full local administrator rights
 
 
@@ -77,16 +77,16 @@ Three separate Windows Security event types were correlated by timestamp and **s
 
 ### c) Process creation (4688), filtered to the attack's signature
 
-Searching specifically for processes whose parent (`Creator\\\_Process\\\_Name`) was `WmiPrvSE.exe` revealed the complete command timeline:
+Searching specifically for processes whose parent (`Creator_Process_Name`) was `WmiPrvSE.exe` revealed the complete command timeline:
 
 |Time|Command Line|
 |-|-|
-|08:34:56.503|`cmd.exe /Q /c cd \\\\ 1> \\\\\\\\127.0.0.1\\\\ADMIN$\\\\\\\_\\\_1797563095.2625132 2>\\\&1`|
-|08:34:58.052|`cmd.exe /Q /c cd  1> \\\\\\\\127.0.0.1\\\\ADMIN$\\\\\\\_\\\_1797563095.2625132 2>\\\&1`|
-|08:35:09.979|`cmd.exe /Q /c whoami 1> \\\\\\\\127.0.0.1\\\\ADMIN$\\\\\\\_\\\_1797563095.2625132 2>\\\&1`|
-|08:35:16.130|`cmd.exe /Q /c hostname 1> \\\\\\\\127.0.0.1\\\\ADMIN$\\\\\\\_\\\_1797563095.2625132 2>\\\&1`|
-|08:35:26.005|`cmd.exe /Q /c ipconfig 1> \\\\\\\\127.0.0.1\\\\ADMIN$\\\\\\\_\\\_1797563095.2625132 2>\\\&1`|
-|08:35:37.314|`cmd.exe /Q /c systeminfo 1> \\\\\\\\127.0.0.1\\\\ADMIN$\\\\\\\_\\\_1797563095.2625132 2>\\\&1`|
+|08:34:56.503|`cmd.exe /Q /c cd \ 1> \\127.0.0.1\ADMIN$\__1797563095.2625132 2>&1`|
+|08:34:58.052|`cmd.exe /Q /c cd  1> \\127.0.0.1\ADMIN$\__1797563095.2625132 2>&1`|
+|08:35:09.979|`cmd.exe /Q /c whoami 1> \\127.0.0.1\ADMIN$\__1797563095.2625132 2>&1`|
+|08:35:16.130|`cmd.exe /Q /c hostname 1> \\127.0.0.1\ADMIN$\__1797563095.2625132 2>&1`|
+|08:35:26.005|`cmd.exe /Q /c ipconfig 1> \\127.0.0.1\ADMIN$\__1797563095.2625132 2>&1`|
+|08:35:37.314|`cmd.exe /Q /c systeminfo 1> \\127.0.0.1\ADMIN$\__1797563095.2625132 2>&1`|
 
 
 
@@ -152,7 +152,7 @@ Checked for evidence the attacker left anything behind, given the level of acces
 |Scheduled tasks (`Get-ScheduledTask`, non-disabled)|Only standard built-in/Microsoft tasks (Edge update, OneDrive, .NET NGEN, compatibility/telemetry tasks, BitLocker, etc.) — nothing unrecognized|
 |Running services (`Get-Service`)|Only standard Windows services|
 |Registry Run keys (`HKLM`/`HKCU`)|`HKLM`: Windows Security health tray icon (standard). `HKCU`: OneDrive autostart (standard). No unauthorized persistence entries|
-|**WMI event subscription persistence** (`Get-WmiObject -Namespace root\\\\subscription -Class \\\_\\\_EventFilter`)|**Empty result — no WMI-based persistence found.** This check was specifically included because the attack vector itself was WMI, making this a realistic and relevant persistence mechanism to rule out|
+|**WMI event subscription persistence** (`Get-WmiObject -Namespace root\subscription -Class __EventFilter`)|**Empty result — no WMI-based persistence found.** This check was specifically included because the attack vector itself was WMI, making this a realistic and relevant persistence mechanism to rule out|
 
 
 
@@ -184,7 +184,7 @@ Unlike the earlier brute-force incident (where the root cause was weak account p
 **Hardening action taken — reverted the weakened setting:**
 
 ```powershell
-Remove-ItemProperty -Path "HKLM:\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\System" -Name "LocalAccountTokenFilterPolicy"
+Remove-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -Name "LocalAccountTokenFilterPolicy"
 ```
 
 **Screenshot:**
@@ -203,5 +203,5 @@ Remove-ItemProperty -Path "HKLM:\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentV
 
 ## 11\. Summary
 
-A simulated attacker with valid local-administrator credentials (`labuser`) used Impacket's `wmiexec.py` to remotely execute reconnaissance commands (`whoami`, `hostname`, `ipconfig`, `systeminfo`) on `win11-victim` via Windows' built-in WMI service — a "living off the land" technique leaving no malware file on disk. The activity was identified in Splunk by correlating a network logon (4624), privilege use (4672), and process creation events (4688) sharing a common Logon ID, with the exact commands recovered from the `Process\\\_Command\\\_Line` field. Unlike this lab's earlier brute-force incident, this attack **succeeded** in achieving code execution, though it was limited to reconnaissance. Response included an immediate credential reset, a network-level block, thorough eradication checks (all clean, including a specific check for WMI-based persistence), and reversion of the configuration weakness (disabled UAC Remote Restrictions) that had enabled the attack.
+A simulated attacker with valid local-administrator credentials (`labuser`) used Impacket's `wmiexec.py` to remotely execute reconnaissance commands (`whoami`, `hostname`, `ipconfig`, `systeminfo`) on `win11-victim` via Windows' built-in WMI service — a "living off the land" technique leaving no malware file on disk. The activity was identified in Splunk by correlating a network logon (4624), privilege use (4672), and process creation events (4688) sharing a common Logon ID, with the exact commands recovered from the `Process_Command_Line` field. Unlike this lab's earlier brute-force incident, this attack **succeeded** in achieving code execution, though it was limited to reconnaissance. Response included an immediate credential reset, a network-level block, thorough eradication checks (all clean, including a specific check for WMI-based persistence), and reversion of the configuration weakness (disabled UAC Remote Restrictions) that had enabled the attack.
 

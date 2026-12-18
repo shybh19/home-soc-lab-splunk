@@ -23,10 +23,10 @@ Broadest check that Security log events are arriving at all from the Windows for
 
 
 ```spl
-source="WinEventLog:Security" EventCode=4624 Account\\\\\\\_Name=labuser
+source="WinEventLog:Security" EventCode=4624 Account_Name=labuser
 ```
 
-Looks for successful logons by the targeted account. Key fields checked: `Logon\\\\\\\_Type` (3 = network logon, consistent with WMI/SMB), `Source\\\\\\\_Network\\\\\\\_Address` (the attacker's IP), `Logon\\\\\\\_ID` (used to correlate with other events from the same session).
+Looks for successful logons by the targeted account. Key fields checked: `Logon_Type` (3 = network logon, consistent with WMI/SMB), `Source_Network_Address` (the attacker's IP), `Logon_ID` (used to correlate with other events from the same session).
 
 ## 
 
@@ -35,10 +35,10 @@ Looks for successful logons by the targeted account. Key fields checked: `Logon\
 
 
 ```spl
-source="WinEventLog:Security" EventCode=4672 Account\\\\\\\_Name=labuser
+source="WinEventLog:Security" EventCode=4672 Account_Name=labuser
 ```
 
-Fires when an account with administrative rights logs on. The `Logon\\\\\\\_ID` here was checked against the 4624 event's `Logon\\\\\\\_ID` to confirm they belong to the same session.
+Fires when an account with administrative rights logs on. The `Logon_ID` here was checked against the 4624 event's `Logon_ID` to confirm they belong to the same session.
 
 ## 
 
@@ -47,7 +47,7 @@ Fires when an account with administrative rights logs on. The `Logon\\\\\\\_ID` 
 
 
 ```spl
-source="WinEventLog:Security" EventCode=4688 Creator\\\\\\\_Process\\\\\\\_Name="\\\\\\\*WmiPrvSE\\\\\\\*" | table \\\\\\\_time, Process\\\\\\\_Command\\\\\\\_Line
+source="WinEventLog:Security" EventCode=4688 Creator_Process_Name="*WmiPrvSE*" | table_time, Process_Command_Line
 ```
 
 This is the most direct evidence: filtering specifically for processes whose **parent** was `WmiPrvSE.exe` (the WMI provider host) surfaces the exact commands run by the attacker, including the `ADMIN$` output-redirection pattern characteristic of Impacket's wmiexec tool — without this filter, these events are buried among hundreds of ordinary background 4688 events.

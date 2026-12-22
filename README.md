@@ -2,9 +2,8 @@
 
 A second home SOC (Security Operations Center) lab built in VirtualBox, this time using **Splunk Enterprise** as the SIEM instead of Wazuh, monitoring a **Windows 11 endpoint** attacked from **Kali Linux**. Built to practice a different SIEM platform and a more advanced attack technique: **WMI-based lateral movement** using stolen/known credentials, rather than password-guessing.
 
-!\[Architecture diagram](architecture-diagram.png)
+![Architecture diagram](architecture-diagram.png)
 
-## 
 
 ## Overview
 
@@ -17,7 +16,6 @@ A second home SOC (Security Operations Center) lab built in VirtualBox, this tim
 
 All machines run on an isolated VirtualBox NAT Network, separate from the host machine's own network.
 
-## 
 
 ## Tools Used
 
@@ -26,7 +24,6 @@ All machines run on an isolated VirtualBox NAT Network, separate from the host m
 * Kali Linux
 * Impacket (`wmiexec.py`) — WMI-based remote command execution
 
-## 
 
 ## What I Practiced
 
@@ -37,8 +34,7 @@ All machines run on an isolated VirtualBox NAT Network, separate from the host m
 * Correlating multiple event types (4624 logon, 4672 privilege use, 4688 process creation) by shared Logon ID to reconstruct a single coherent attack timeline in Splunk's search language (SPL)
 * Reading raw `Process_Command_Line` data to recover the attacker's exact commands, including recognizing the `WmiPrvSE.exe → cmd.exe` parent-child pattern as a signature of this specific attack tool
 * Performing full incident response: containment (credential reset + firewall block), eradication checks (accounts, tasks, services, registry, WMI persistence), and reverting the hardening weakness that enabled the attack
-
-## 
+ 
 
 ## Setup Guides
 
@@ -46,19 +42,18 @@ All machines run on an isolated VirtualBox NAT Network, separate from the host m
 * [Windows victim \& forwarder setup](setup/windows-victim-setup.md)
 * [Kali attacker setup](setup/kali-setup.md)
 
-## 
+
 
 ## Detection Notes
 
 * [Splunk searches (SPL) used for this investigation](detections/splunk-searches.md)
 
-## 
+ 
 
 ## Incident Reports
 
 * [01 — WMI Lateral Movement Detection](incident-reports/01-wmi-lateral-movement.md)
-
-## 
+ 
 
 ## Notes
 

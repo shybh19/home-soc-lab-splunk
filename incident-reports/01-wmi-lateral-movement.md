@@ -56,10 +56,9 @@ Three separate Windows Security event types were correlated by timestamp and **s
 
 
 **Screenshots — 4624 logon event:**
-![4624 overview](splunk-4624-logon-list.png)
-![4624 detail 1](splunk-4624-detail-1.png)
-![4624 detail 2](splunk-4624-detail-2.png)
-
+![4624 overview](splunk-4264-logon-list.png)
+![4624 detail 1](splunk-4264-detail-1.png)
+![4624 detail 2](splunk-4264-detail-2.png)
 ### 
 
 ### b) Special privileges assigned (4672)

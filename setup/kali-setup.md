@@ -33,7 +33,7 @@ Unlike Hydra's brute-force password guessing, `wmiexec.py` simulates an attacker
 ## Command used
 
 ```bash
-python3 /usr/share/doc/python3-impacket/examples/wmiexec.py labuser:2004@10.0.2.4
+python3 /usr/share/doc/python3-impacket/examples/wmiexec.py labuser:<password>@10.0.2.4
 ```
 
 Once connected, standard post-compromise reconnaissance commands were run:

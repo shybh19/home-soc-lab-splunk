@@ -31,7 +31,7 @@ All machines run on an isolated VirtualBox NAT Network, separate from the host m
 * Installing and configuring the Splunk Universal Forwarder on a Windows endpoint, including Windows Event Log inputs
 * Simulating a **realistic post-compromise technique**: WMI-based lateral movement with valid credentials (MITRE T1047), rather than a noisy brute-force attempt
 * Troubleshooting real Windows access-control behavior encountered mid-attack: UAC Remote Restrictions blocking a genuine local admin account from remote WMI execution, and fixing it via `LocalAccountTokenFilterPolicy`
-* Correlating multiple event types (4624 logon, 4672 privilege use, 4688 process creation) by shared Logon ID to reconstruct a single coherent attack timeline in Splunk's search language (SPL)
+* Linking 4624 logon and 4672 privilege events by Logon ID, then matching 4688 process creation by time and parent process to build the attack timeline in SPL
 * Reading raw `Process_Command_Line` data to recover the attacker's exact commands, including recognizing the `WmiPrvSE.exe → cmd.exe` parent-child pattern as a signature of this specific attack tool
 * Performing full incident response: containment (credential reset + firewall block), eradication checks (accounts, tasks, services, registry, WMI persistence), and reverting the hardening weakness that enabled the attack
  

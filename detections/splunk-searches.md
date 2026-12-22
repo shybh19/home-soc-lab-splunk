@@ -47,7 +47,7 @@ Fires when an account with administrative rights logs on. The `Logon_ID` here wa
 
 
 ```spl
-source="WinEventLog:Security" EventCode=4688 Creator_Process_Name="*WmiPrvSE*" | table_time, Process_Command_Line
+source="WinEventLog:Security" EventCode=4688 Creator_Process_Name="*WmiPrvSE*" | table _time, Process_Command_Line
 ```
 
 This is the most direct evidence: filtering specifically for processes whose **parent** was `WmiPrvSE.exe` (the WMI provider host) surfaces the exact commands run by the attacker, including the `ADMIN$` output-redirection pattern characteristic of Impacket's wmiexec tool — without this filter, these events are buried among hundreds of ordinary background 4688 events.

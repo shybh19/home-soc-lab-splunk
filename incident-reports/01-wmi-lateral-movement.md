@@ -39,8 +39,7 @@ The target account `labuser` is a member of the local Administrators group, and 
 
 ## 3\. Correlation
 
-Three separate Windows Security event types were correlated by timestamp and **shared Logon ID (`0x3383F2`)** to reconstruct a single coherent session:
-
+4624 and 4672 were linked by **shared Logon ID (`0x3383F2`)**, and 4688 events were matched by time and parent process (`WmiPrvSE.exe`):
 ### 
 
 ### a) Logon event (4624)
@@ -202,5 +201,5 @@ Remove-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Polic
 
 ## 11\. Summary
 
-A simulated attacker with valid local-administrator credentials (`labuser`) used Impacket's `wmiexec.py` to remotely execute reconnaissance commands (`whoami`, `hostname`, `ipconfig`, `systeminfo`) on `win11-victim` via Windows' built-in WMI service — a "living off the land" technique leaving no malware file on disk. The activity was identified in Splunk by correlating a network logon (4624), privilege use (4672), and process creation events (4688) sharing a common Logon ID, with the exact commands recovered from the `Process_Command_Line` field. Unlike this lab's earlier brute-force incident, this attack **succeeded** in achieving code execution, though it was limited to reconnaissance. Response included an immediate credential reset, a network-level block, thorough eradication checks (all clean, including a specific check for WMI-based persistence), and reversion of the configuration weakness (disabled UAC Remote Restrictions) that had enabled the attack.
+A simulated attacker with valid local-administrator credentials (`labuser`) used Impacket's `wmiexec.py` to remotely execute reconnaissance commands (`whoami`, `hostname`, `ipconfig`, `systeminfo`) on `win11-victim` via Windows' built-in WMI service — a "living off the land" technique leaving no malware file on disk. The activity was identified in Splunk by linking a network logon (4624) and privilege use (4672) through a shared Logon ID, then matching process creation events (4688) by time and parent process (`WmiPrvSE.exe`), with the exact commands recovered from the `Process_Command_Line` field. Unlike this lab's earlier brute-force incident, this attack **succeeded** in achieving code execution, though it was limited to reconnaissance. Response included an immediate credential reset, a network-level block, thorough eradication checks (all clean, including a specific check for WMI-based persistence), and reversion of the configuration weakness (disabled UAC Remote Restrictions) that had enabled the attack.
 

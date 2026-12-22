@@ -33,7 +33,7 @@ The target account `labuser` is a member of the local Administrators group, and 
 
 
 **Screenshot — Kali attack output (command + full recon results):**
-!\[Kali attack output](kali-attack-output.png)
+![Kali attack output](kali-attack-output.png)
 
 ## 
 
@@ -56,9 +56,9 @@ Three separate Windows Security event types were correlated by timestamp and **s
 
 
 **Screenshots — 4624 logon event:**
-!\[4624 overview](splunk-4624-logon-list.png)
-!\[4624 detail 1](splunk-4624-detail-1.png)
-!\[4624 detail 2](splunk-4624-detail-2.png)
+![4624 overview](splunk-4624-logon-list.png)
+![4624 detail 1](splunk-4624-detail-1.png)
+![4624 detail 2](splunk-4624-detail-2.png)
 
 ### 
 
@@ -70,8 +70,8 @@ Three separate Windows Security event types were correlated by timestamp and **s
 
 
 **Screenshots — 4672 privilege use:**
-!\[4672 overview](splunk-4672-overview.png)
-!\[4672 detail](splunk-4672-detail.png)
+![4672 overview](splunk-4672-overview.png)
+![4672 detail](splunk-4672-detail.png)
 
 ### 
 
@@ -93,7 +93,7 @@ Searching specifically for processes whose parent (`Creator_Process_Name`) was `
 The parent-child relationship (`WmiPrvSE.exe` → `cmd.exe`) combined with the output-redirection pattern to a temporary file on the `ADMIN$` share is a well-documented signature of Impacket-style WMI execution tools, distinguishing this from a user manually running these same commands at a console.
 
 **Screenshot — full command timeline:**
-!\[4688 command timeline](splunk-4688-command-timeline.png)
+![4688 command timeline](splunk-4688-command-timeline.png)
 
 ## 
 
@@ -129,7 +129,7 @@ net user labuser <new-password>
 ```
 
 **Screenshot:**
-!\[Password reset](containment-password-change.png)
+![Password reset](containment-password-change.png)
 
 **Network block (secondary measure):**
 
@@ -138,7 +138,7 @@ New-NetFirewallRule -DisplayName "Block-Kali-Lateral-Movement" -Direction Inboun
 ```
 
 **Screenshot:**
-!\[Firewall rule created](containment-firewall-block.png)
+![Firewall rule created](containment-firewall-block.png)
 
 ## 
 
@@ -157,11 +157,11 @@ Checked for evidence the attacker left anything behind, given the level of acces
 
 
 **Screenshots:**
-!\[Local accounts](eradication-local-accounts.png)
-!\[Scheduled tasks](eradication-scheduled-tasks.png)
-!\[Running services](eradication-running-services.png)
-!\[Registry run keys](eradication-registry-runkeys.png)
-!\[WMI persistence check](eradication-wmi-persistence-check.png)
+![Local accounts](eradication-local-accounts.png)
+![Scheduled tasks](eradication-scheduled-tasks.png)
+![Running services](eradication-running-services.png)
+![Registry run keys](eradication-registry-runkeys.png)
+![WMI persistence check](eradication-wmi-persistence-check.png)
 
 **Conclusion:** no evidence of persistence or further compromise — the attacker's activity was limited to the reconnaissance commands captured above.
 
@@ -188,7 +188,7 @@ Remove-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Polic
 ```
 
 **Screenshot:**
-!\[UAC policy reverted](hardening-revert-uac-policy.png)
+![UAC policy reverted](hardening-revert-uac-policy.png)
 
 ## 
 
